@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Digital Business Card</title>
+    <link rel="icon" type="image/png" href="img/Recurso 4.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://kit.fontawesome.com/your-code.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg-color: #f0a74e;
+            --text-dark: #1a1a1a;
+            --text-muted: #555;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #ffffff;
+            /* Fondo blanco para que no se vea el fondo gris a los lados */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            /* CAMBIA 20px POR 0 */
+            margin: 0;
+            /* Asegura que no haya márgenes por defecto */
+        }
+
+        .card-container {
+            width: 100%;
+            /* Ocupa todo el ancho disponible */
+            max-width: 480px;
+            /* Se limita solo en pantallas de PC para no estirarse de más */
+            background-color: var(--bg-color);
+            border-radius: 0;
+            /* Opcional: quita el redondeado para que pegue perfecto a los bordes */
+            overflow: hidden;
+            box-shadow: none;
+            /* Quita la sombra para un look más integrado */
+            position: relative;
+            border: none;
+            /* ELIMINA EL BORDE DE 8px QUE ESTRECHA LA VISTA */
+        }
+
+        .header-bg {
+            height: 250px;
+            background: linear-gradient(135deg, #d1d0cf 0%, #f8f8f7 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Para las ondas del fondo puedes usar un SVG o una imagen de fondo */
+        .header-bg::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.6;
+            background-image: url('img/Recurso 1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center bottom 5px;
+        }
+
+        .profile-pic {
+            position: absolute;
+            top: 5px;
+            right: 20px;
+            /* Un poco más de margen desde el borde derecho */
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            z-index: 1;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            /* Ocupa todo el ancho del círculo */
+            height: 100%;
+            /* Ocupa todo el alto del círculo */
+            border-radius: 50%;
+            /* Asegura que la imagen sea circular también */
+            object-fit: cover;
+            /* ESTA ES LA CLAVE: ajusta la foto al círculo sin estirarla */
+            display: block;
+            /* Quita espacios extra debajo */
+        }
+
+        .content {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+        }
+
+        .title,
+        .company {
+            color: var(--text-muted);
+            margin: 2px 0;
+            font-size: 14px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+
+        .quick-actions a {
+            text-decoration: none;
+            color: inherit;
+            /* Mantiene el color original del icono */
+        }
+
+        .icon-circle:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Colores específicos para cada icono (opcional pero recomendado) */
+        .fa-envelope {
+            color: #ea4335;
+        }
+
+        /* Rojo Gmail */
+        .fa-mobile-alt {
+            color: #4285f4;
+        }
+
+        /* Azul */
+        .fa-facebook-f {
+            color: #2614e5;
+        }
+
+        /* Morado SMS */
+        .fa-whatsapp {
+            color: #25d366;
+        }
+
+        /* Verde WhatsApp */
+
+
+        .contact-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 5px;
+            margin-top: 10px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            /* Esto obliga al video a mantener la forma de una pantalla normal */
+            aspect-ratio: 16 / 9;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .info-group {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .value {
+            font-size: 14px;
+            font-weight: 500;
+            margin: 2px 0;
+        }
+
+        .add-contact {
+            width: 100%;
+            /* Asegura que el botón use todo el ancho del enlace */
+            padding: 15px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .add-contact:hover {
+            background: #333;
+            /* Un cambio sutil al pasar el mouse */
+        }
+
+        .plus-icon {
+            background: white;
+            color: black;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .location-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .map-responsive {
+            overflow: hidden;
+            padding-bottom: 56.25%;
+            /* Relación de aspecto 16:9 */
+            position: relative;
+            height: 0;
+            border-radius: 12px;
+        }
+
+        .map-responsive iframe {
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            border: 0;
+        }
+
+        .btn-gps {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #4285F4;
+            /* Azul Google Maps */
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 4px 10px rgba(66, 133, 244, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gps:hover {
+            background-color: #357ae8;
+            transform: scale(1.05);
+        }
+
+        .btn-gps i {
+            font-size: 18px;
+        }
+
+        /* Estilos para los Horarios */
+        .schedule-grid {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .schedule-item,
+        .schedule-item-closed {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schedule-item-closed {
+            color: #e74c3c;
+            /* Rojo para cerrado */
+            font-weight: bold;
+        }
+
+        /* Estilos del Carrusel */
+        .carousel-container {
+            margin-top: 20px;
+            padding: 0 5px;
+        }
+
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            /* Hace que las fotos "encajen" al deslizar */
+            gap: 10px;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+            /* Oculta scrollbar en Firefox */
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+            /* Oculta scrollbar en Chrome/Safari */
+        }
+
+        .carousel-item {
+            min-width: 85%;
+            /* Muestra el 85% de la foto para que se vea que hay otra al lado */
+            aspect-ratio: 4 / 3;
+            scroll-snap-align: center;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-hint {
+            font-size: 11px;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-container">
+        <div class="header-bg">
+            <div class="profile-pic">
+                <img src="img/perfil-saul.jpeg" alt="Foto de perfil">
+            </div>
+        </div>
+
+        <div class="content">
+            <h1 class="name">Lic. Saul Navarrete</h1>
+            <p class="title">Fisioterapista</p>
+            <p class="company">RECOVERY <br> Centro de Rehabilitación Física</p>
+
+            <div class="quick-actions">
+                <a href="mailto:recoveryfisio@hotmail.com?subject=Consulta%20Cita%20Fisioterapia">
+                    <div class="icon-circle">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </a>
+                <a href="tel:+593987654321">
+                    <div class="icon-circle">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </a>
+                <a href="https://www.facebook.com/share/1GMVbsFYQz/" target="_blank">
+                    <div class="icon-circle">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                </a>
+                <a href="https://wa.me/593984992290?text=Hola%20Saul,%20me%20gustaría%20agendar%20una%20cita%20en%20RECOVERY."
+                    target="_blank" style="text-decoration: none;">
+                    <div class="icon-circle">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/qATYgnrSsPA?si=KPtsn4a3BsB4rHpE" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+
+            <div class="contact-section">
+                <div class="section-header">
+                    <i class="fas fa-phone"></i>
+                    <span>Contact Us</span>
+                </div>
+                <div class="info-group">
+                    <p class="label">Call Us</p>
+                    <p class="value">+593 998606</p>
+                </div>
+                <div class="info-group">
+                    <p class="label">Email</p>
+                    <p class="value">recoveryfisio@hotmail.com</p>
+                </div>
+                <div class="section-header">
+                    <i class="fas fa-clock"></i>
+                    <span>Horarios de Atención (Previa Cita)</span>
+                </div>
+
+                <div class="schedule-grid">
+                    <div class="schedule-item"><span>Lunes - Viernes</span> <strong>08:00 - 18:00</strong></div>
+                    <div class="schedule-item"><span>Sábado</span> <strong>08:00 - 12:00</strong></div>
+                    <div class="schedule-item-closed"><span>Domingo</span> <strong>Cerrado</strong></div>
+                </div>
+            </div>
+
+
+            <a href="contacto.vcf" download="Saul_Navarrete_Recovery.vcf" style="text-decoration: none; width: 100%;">
+                <button class="add-contact">
+                    Add to Contact <span class="plus-icon">+</span>
+                </button>
+            </a>
+
+        </div>
+
+        <div class="carousel-container">
+            <div class="section-header">
+                <i class="fas fa-images"></i>
+                <span>Trayectoria en Alta Competencia</span>
+            </div>
+            <p class="carousel-hint">Desliza para ver más <i class="fas fa-arrow-right"></i></p>
+
+            <div class="carousel-track">
+                <div class="carousel-item">
+                    <img src="img/WhatsApp Image 2026-03-16 at 11.38.46.jpeg" alt="Instalación 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/Gemini_Generated_Image_irdmyairdmyairdm.png" alt="Instalación 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/Nacional6.jpg" alt="Instalación 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/Nacional3.jpg" alt="Instalación 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/Nacional2.jpg" alt="Instalación 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/WhatsApp Image 2026-03-16 at 11.41.png" alt="Instalación 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/Nacional4.jpg" alt="Instalación 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/Nacional5.jpg" alt="Instalación 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/WhatsApp Image 2026-03-16 at 11.32.26.jpeg" alt="Instalación 4">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="location-container">
+            <div class="section-header">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Nuestra Ubicación</span>
+            </div>
+            <div class="map-responsive">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d151445.7446147445!2d-78.59712453772238!3d-0.21883960557308102!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d598afcfffffff%3A0x3f67d1fa36c08534!2sRecovery%20Fisioterapia!5e1!3m2!1ses-419!2sec!4v1773361512198!5m2!1ses-419!2sec"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=RECOVERY+Centro+de+Rehabilitacion+Fisica+Quito"
+                    target="_blank" class="btn-gps">
+                    <i class="fas fa-directions"></i> Cómo llegar
+                </a>
+            </div>
+            <p class="value" style="margin-top: 10px; font-size: 13px; text-align: center;">
+                Quito, Ecuador - Centro de Rehabilitación Física
+            </p>
+        </div>
+
+
+
+
+    </div>
+
+</body>
+
+</html>
